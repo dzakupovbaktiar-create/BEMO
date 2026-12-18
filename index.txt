@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saporito — итальянская кофейня в Астане</title>
+<meta name="claude:search" content="Демо-сайт итальянской кофейни и ресторана в Астане: главный экран с иллюстрацией капучино и пиццы, меню с вкладками и ценами в тенге, бронь стола, адрес, часы работы и кнопки связи. Одностраничный лендинг кафе в тёмно-кофейных и томатных тонах, адаптирован под телефон.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--esp:#24140e;--esp2:#3a2118;--tom:#e0412f;--tom2:#ff6a4f;--crema:#e9c79a;
+--bg:light-dark(#ffffff,#140b08);--ink:light-dark(#1d120d,#f6eee8);--muted:light-dark(#6b5a51,#bfaea4);
+--soft:light-dark(#f7efe9,#22140f);--line:light-dark(#ead9cd,#3a2a22);--card:light-dark(#fff,#1c110c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--tom2);outline-offset:2px}
+.tom{background:var(--tom);color:#fff}.tom:hover{background:#c8331f}
+.ghost{border-color:currentColor;background:none;color:inherit}
+.wa{background:#1fae54;color:#fff}
+header{position:sticky;top:0;z-index:5;background:var(--esp);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font-family:"Yeseva One",serif;font-size:24px;text-decoration:none}
+.logo b{color:var(--tom2);font-weight:400}
+nav{display:none;gap:22px;margin-left:auto;font-weight:600}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;text-decoration:underline}
+header .btn{margin-left:auto;min-height:40px;padding:0 16px;font-size:14px}
+@media(min-width:860px){nav{display:flex}header .btn{margin-left:0}}
+.hero{background:var(--esp);color:#fff}
+.hero .wrap{display:grid;gap:24px;align-items:center;padding-top:28px;padding-bottom:48px}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-top:40px;padding-bottom:64px}}
+.hero h1{font-size:clamp(38px,6vw,64px)}
+.hero h1 span{color:var(--crema)}
+.hero p{font-size:18px;opacity:.88;max-width:30em;margin:18px 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:600;font-size:15px}
+.facts span{display:flex;align-items:center;gap:8px}.facts i{width:8px;height:8px;border-radius:50%;background:var(--tom2)}
+.art{width:100%;max-width:520px;margin:0 auto;display:block}
+@media(max-width:859px){.art{order:-1;max-width:340px}}
+.steam path{animation:rise 3.5s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes rise{0%{transform:translateY(10px);opacity:0}40%{opacity:.7}100%{transform:translateY(-18px);opacity:0}}
+section{padding:72px 0}
+.lead{color:var(--muted);max-width:38em;margin:0 0 28px}
+.about{display:grid;gap:18px}
+@media(min-width:760px){.about{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.about div{background:var(--soft);border-radius:20px;padding:26px}
+.about h3{font-size:24px;margin-bottom:8px}
+.about p{margin:0;color:var(--muted)}
+.about svg{width:48px;height:48px;margin-bottom:14px}
+.menu{background:var(--soft)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--esp);border-color:var(--esp);color:#fff}
+:root[data-theme=dark] .tabs button[aria-selected=true]{background:var(--tom);border-color:var(--tom)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tabs button[aria-selected=true]{background:var(--tom);border-color:var(--tom)}}
+.items{display:grid;gap:14px}
+@media(min-width:700px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.items{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.item{background:var(--card);border-radius:18px;padding:18px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line)}
+.item svg{width:64px;height:64px}
+.item h3{font:800 17px Manrope,sans-serif;display:flex;justify-content:space-between;gap:10px}
+.item h3 em{font-style:normal;color:var(--tom);white-space:nowrap}
+.item p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+.lunch{background:var(--tom);color:#fff}
+.lunch .wrap{display:grid;gap:20px;align-items:center}
+@media(min-width:860px){.lunch .wrap{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+.lunch .price{font-family:"Yeseva One",serif;font-size:clamp(56px,9vw,96px);line-height:1}
+.lunch p{opacity:.92;max-width:34em}
+.book .wrap{display:grid;gap:32px}
+@media(min-width:860px){.book .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+form{background:var(--soft);border-radius:22px;padding:24px;display:grid;gap:14px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{font:16px Manrope,sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#done{display:none;background:var(--card);border-radius:14px;padding:14px;border:1px solid var(--line);font-size:15px}
+#done.on{display:block}
+.halls{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.halls div{background:var(--soft);border-radius:16px;padding:14px 18px}
+.halls b{display:block;font-family:"Yeseva One",serif;font-size:30px;font-weight:400;color:var(--tom)}
+.contacts{background:var(--esp);color:#fff}
+.contacts .wrap{display:grid;gap:28px}
+@media(min-width:860px){.contacts .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0 0 24px;font-size:17px}
+dt{opacity:.7}dd{margin:0;font-weight:600}
+.map{border-radius:22px;overflow:hidden;background:#2f1c14;min-height:280px;position:relative}
+.map svg{width:100%;height:100%;display:block}
+.map a{position:absolute;left:16px;bottom:16px}
+footer{background:#170c08;color:#cdb9ad;font-size:14px;padding:22px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.demo{font-size:12px;opacity:.75}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top">Saporito<b>.</b></a>
+<nav><a href="#about">О нас</a><a href="#menu">Меню</a><a href="#lunch">Бизнес-ланч</a><a href="#book">Бронь</a><a href="#contacts">Контакты</a></nav>
+<a class="btn tom" href="#book">Забронировать</a>
+</div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wrap">
+<div>
+<h1>Итальянский кофе <span>и кухня</span> в&nbsp;сердце Астаны</h1>
+<p>Варим кофе на итальянском оборудовании из отборного зерна, готовим пасту и пиццу, а десерты печёт наша собственная кондитерская «Микося».</p>
+<div class="row">
+<a class="btn tom" href="#menu">Смотреть меню</a>
+<a class="btn ghost" href="#book">Забронировать стол</a>
+</div>
+<div class="facts"><span><i></i>Ежедневно 12:00–23:00</span><span><i></i>Бизнес-ланч по будням</span><span><i></i>Скидки постоянным гостям</span></div>
+</div>
+<svg class="art" viewBox="0 0 520 440" role="img" aria-label="Чашка капучино с латте-артом, кусок пиццы и круассан">
+<circle cx="270" cy="230" r="190" fill="#3a2118"/>
+<g class="steam" fill="none" stroke="#e9c79a" stroke-width="6" stroke-linecap="round">
+<path d="M220 120c-14-20 14-30 0-52"/><path d="M262 110c-14-20 14-30 0-52"/><path d="M304 120c-14-20 14-30 0-52"/>
+</g>
+<ellipse cx="262" cy="330" rx="170" ry="34" fill="#f6eee8"/>
+<ellipse cx="262" cy="322" rx="132" ry="22" fill="#e3d4c8"/>
+<path d="M150 170h224l-18 130a40 40 0 0 1-40 34H208a40 40 0 0 1-40-34z" fill="#fff"/>
+<path d="M374 196c40 0 50 60 4 70" fill="none" stroke="#fff" stroke-width="16"/>
+<ellipse cx="262" cy="172" rx="112" ry="22" fill="#8a5a3c"/>
+<ellipse cx="262" cy="172" rx="100" ry="17" fill="#c58e5f"/>
+<path d="M262 160c-26 0-34 12-14 14-24 2-18 12 14 10 32 2 38-8 14-10 20-2 12-14-14-14z" fill="#f3dcc0"/>
+<path d="M262 158v28" stroke="#f3dcc0" stroke-width="3"/>
+<rect x="196" y="230" width="132" height="8" rx="4" fill="#e0412f"/>
+<g transform="translate(40 300) rotate(-14)">
+<path d="M0 0l130 -20-58 120z" fill="#f2b84b"/>
+<path d="M0 0l130-20 4 10L2 12z" fill="#c9852f"/>
+<path d="M14 6l104-16-46 94z" fill="#e0412f"/>
+<circle cx="52" cy="14" r="9" fill="#a8261a"/><circle cx="84" cy="6" r="8" fill="#a8261a"/><circle cx="72" cy="40" r="8" fill="#a8261a"/>
+<path d="M40 30q8-6 14 0M90 26q6-6 12 0" stroke="#4c8f3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="60" cy="60" r="5" fill="#fff6dd"/><circle cx="36" cy="22" r="4" fill="#fff6dd"/>
+</g>
+<g transform="translate(380 330) rotate(12)">
+<path d="M-60 10c10-40 110-40 120 0-20 18-100 18-120 0z" fill="#d68a3a"/>
+<path d="M-40 -6l14 28M-12 -14l6 34M16 -14l-4 34M42 -6l-14 28" stroke="#a9622a" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>Почему к нам возвращаются</h2>
+<p class="lead">Saporito по-итальянски значит «вкусный». Мы держимся простого правила: хороший кофе, честная итальянская кухня и десерты, которые печём сами.</p>
+<div class="about">
+<div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#e0412f"/><path d="M14 20h18l-2 12a5 5 0 0 1-5 4h-4a5 5 0 0 1-5-4z" fill="#fff"/><path d="M32 23c5 0 5 7 0 7" stroke="#fff" stroke-width="3" fill="none"/></svg><h3>Кофе</h3><p>Несколько сортов зерна на выбор и итальянская кофемашина. Классика от эспрессо до раффа.</p></div>
+<div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#24140e"/><path d="M12 16l26-4-12 24z" fill="#f2b84b"/><circle cx="22" cy="18" r="3" fill="#e0412f"/><circle cx="28" cy="22" r="3" fill="#e0412f"/></svg><h3>Кухня</h3><p>Итальянские блюда и авторские позиции шефа: паста, пицца, салаты и горячее.</p></div>
+<div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#e9c79a"/><path d="M12 28c4-14 20-14 24 0-6 6-18 6-24 0z" fill="#d68a3a"/><path d="M18 22l4 8M30 22l-4 8" stroke="#a9622a" stroke-width="2.5"/></svg><h3>Десерты «Микося»</h3><p>Своя кондитерская печёт для нас и для магазинов города. Круассаны, торты и пирожные каждый день.</p></div>
+</div>
+</div></section>
+
+<section id="menu" class="menu"><div class="wrap">
+<h2>Меню</h2>
+<p class="lead">Выберите раздел. Цены в тенге.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="items" id="items"></div>
+<p class="note">Позиции и цены примерные, для показа. В рабочей версии подставим ваше настоящее меню.</p>
+</div></section>
+
+<section id="lunch" class="lunch"><div class="wrap">
+<div>
+<h2>Бизнес-ланч по будням</h2>
+<p>С 12:00 до 15:00, с понедельника по пятницу. Салат, суп, горячее и напиток. Быстро подаём, чтобы вы успели вернуться к делам.</p>
+<a class="btn ghost" href="#book">Забронировать на обед</a>
+</div>
+<div><div class="price">1 500 ₸</div><p style="margin:6px 0 0">за комплекс</p></div>
+</div></section>
+
+<section id="book" class="book"><div class="wrap">
+<div>
+<h2>Забронировать стол</h2>
+<p class="lead">Заполните форму, и мы соберём сообщение для администратора. Отправьте его в WhatsApp или позвоните.</p>
+<p style="margin:0 0 6px;font-weight:800">Банкеты и праздники</p>
+<p class="lead" style="margin:0">Проведём день рождения, корпоратив или встречу.</p>
+<div class="halls"><div><b>до 30</b>гостей в большом зале</div><div><b>до 20</b>гостей в малом зале</div></div>
+</div>
+<form id="f">
+<label for="nm">Имя<input id="nm" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+<div class="two">
+<label for="dt">Дата<input id="dt" type="date" required></label>
+<label for="tm">Время<select id="tm"></select></label>
+</div>
+<div class="two">
+<label for="gs">Гостей<select id="gs"></select></label>
+<label for="hl">Зал<select id="hl"><option>Не важно</option><option>Большой зал</option><option>Малый зал</option></select></label>
+</div>
+<button class="btn tom" type="submit">Собрать сообщение</button>
+<div id="done" aria-live="polite"></div>
+</form>
+</div></section>
+
+<section id="contacts" class="contacts"><div class="wrap">
+<div>
+<h2>Как нас найти</h2>
+<dl>
+<dt>Адрес</dt><dd>Астана, проспект Рахимжана Кошкарбаева, 34</dd>
+<dt>Часы</dt><dd>Ежедневно 12:00–23:00</dd>
+<dt>Телефон</dt><dd>+7 (7172) 65 50 65</dd>
+<dt>Instagram</dt><dd>@saporito.kz</dd>
+</dl>
+<div class="row">
+<a class="btn tom" href="tel:+77172655065">Позвонить</a>
+<a class="btn wa" id="waBtn" href="#book">WhatsApp</a>
+<a class="btn ghost" href="https://instagram.com/saporito.kz">Instagram</a>
+</div>
+</div>
+<div class="map">
+<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" aria-label="Схема: кофейня на проспекте Кошкарбаева">
+<rect width="600" height="340" fill="#2f1c14"/>
+<g stroke="#4a3026" stroke-width="22"><path d="M-10 120L610 60"/><path d="M180 -10L240 350"/><path d="M430 -10L470 350"/></g>
+<g stroke="#5c3d31" stroke-width="40"><path d="M-10 230L610 190"/></g>
+<text x="40" y="218" fill="#e9c79a" font-size="15" font-family="Manrope" font-weight="600" transform="rotate(-3.7 40 218)">пр. Кошкарбаева</text>
+<g transform="translate(330 196)"><circle r="34" fill="#e0412f" opacity=".25"/><path d="M0 0c-18-22-18-46 0-50 18 4 18 28 0 50z" fill="#e0412f" transform="translate(0 -8)"/><circle cy="-42" r="7" fill="#fff"/></g>
+<text x="352" y="150" fill="#fff" font-size="18" font-family="Yeseva One">Saporito</text>
+</svg>
+<a class="btn tom" href="https://2gis.kz/astana/search/Saporito%20%D0%9A%D0%BE%D1%88%D0%BA%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%2034">Открыть в 2ГИС</a>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<span>© Saporito, Астана</span>
+<span class="demo">Демо-версия сайта. Контакты взяты из открытых источников и требуют проверки.</span>
+</div></footer>
+
+<script>
+{
+const WA = "77172655065"; // номер WhatsApp: уточнить у кофейни
+
+const cup = (c1, c2) => `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="${c1}"/><path d="M18 26h24l-3 16a6 6 0 0 1-6 5h-6a6 6 0 0 1-6-5z" fill="#fff"/><path d="M42 30c6 0 6 9 0 9" stroke="#fff" stroke-width="3" fill="none"/><ellipse cx="30" cy="26" rx="12" ry="3" fill="${c2}"/></svg>`;
+const pizza = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#f7d9a0"/><circle cx="32" cy="32" r="22" fill="#f2b84b"/><circle cx="32" cy="32" r="18" fill="#e0412f"/><circle cx="25" cy="27" r="4" fill="#a8261a"/><circle cx="38" cy="30" r="4" fill="#a8261a"/><circle cx="31" cy="40" r="4" fill="#a8261a"/><circle cx="36" cy="22" r="2.5" fill="#fff6dd"/></svg>`;
+const pasta = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe9cc"/><ellipse cx="32" cy="38" rx="22" ry="9" fill="#fff"/><path d="M14 34c6-12 30-12 36 0" fill="#f2c25b"/><path d="M18 32c4-6 8 2 12-4s8 2 12-4" stroke="#d99a2b" stroke-width="2.5" fill="none"/><circle cx="34" cy="28" r="3" fill="#e0412f"/></svg>`;
+const sweet = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#f5d6d0"/><path d="M14 40h36v6H14z" fill="#8a5a3c"/><path d="M16 28h32v12H16z" fill="#fff4e6"/><path d="M16 28h32l-4-6H20z" fill="#e0412f"/><circle cx="32" cy="18" r="4" fill="#a8261a"/></svg>`;
+const salad = `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#e3f0d6"/><path d="M12 32h40a20 20 0 0 1-40 0z" fill="#fff"/><circle cx="24" cy="30" r="6" fill="#6aa84f"/><circle cx="36" cy="28" r="6" fill="#8bc26d"/><circle cx="31" cy="33" r="4" fill="#e0412f"/></svg>`;
+
+const MENU = [
+ {t:"Кофе", ic:cup("#24140e","#c58e5f"), items:[
+  ["Эспрессо","Двойной шот, плотная крема",900],
+  ["Американо","Эспрессо и горячая вода",1000],
+  ["Капучино","300 мл, молоко или растительное",1400],
+  ["Латте","400 мл, нежная молочная пена",1500],
+  ["Флэт уайт","Двойной эспрессо и молоко",1500],
+  ["Раф ванильный","Сливки и ванильный сахар",1800]]},
+ {t:"Пицца", ic:pizza, items:[
+  ["Маргарита","Томаты, моцарелла, базилик",3200],
+  ["Пепперони","Острая салями, моцарелла",3900],
+  ["Четыре сыра","Моцарелла, горгонзола, пармезан, дор блю",4200],
+  ["Капричоза","Ветчина, грибы, артишоки, оливки",4300]]},
+ {t:"Паста", ic:pasta, items:[
+  ["Карбонара","Спагетти, гуанчале, желток, пармезан",3600],
+  ["Болоньезе","Тальятелле с мясным рагу",3500],
+  ["Альфредо с курицей","Феттучини в сливочном соусе",3400],
+  ["С морепродуктами","Лингвини, креветки, мидии, томаты",4800]]},
+ {t:"Салаты", ic:salad, items:[
+  ["Цезарь с курицей","Романо, пармезан, гренки",2900],
+  ["Капрезе","Томаты, моцарелла, песто",2700],
+  ["Тёплый с говядиной","Микс салата, ростбиф, соус терияки",3600]]},
+ {t:"Десерты «Микося»", ic:sweet, items:[
+  ["Тирамису","По классическому рецепту",1900],
+  ["Чизкейк Нью-Йорк","С ягодным соусом",1800],
+  ["Круассан","Сливочный, свежая выпечка",800],
+  ["Медовик","Домашний, по кусочку",1600]]}
+];
+
+const fmt = n => n.toLocaleString("ru-RU").replace(/\u00a0/g," ") + " ₸";
+const tabs = document.getElementById("tabs"), box = document.getElementById("items");
+const show = i => {
+  tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected", i===j));
+  const m = MENU[i];
+  box.innerHTML = m.items.map(([n,d,p]) => `<div class="item">${m.ic}<div><h3>${n}<em>${fmt(p)}</em></h3><p>${d}</p></div></div>`).join("");
+};
+tabs.innerHTML = MENU.map((m,i)=>`<button role="tab" type="button" data-i="${i}">${m.t}</button>`).join("");
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(+b.dataset.i); });
+tabs.addEventListener("keydown", e => {
+  const cur = [...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");
+  if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ const n=(cur+(e.key==="ArrowRight"?1:-1)+MENU.length)%MENU.length; show(n); tabs.children[n].focus(); }
+});
+show(0);
+
+const tm = document.getElementById("tm"), gs = document.getElementById("gs"), dt = document.getElementById("dt");
+const times = []; for (let h=12; h<=22; h++) { times.push(h+":00"); if (h<22) times.push(h+":30"); }
+tm.innerHTML = times.map(t=>`<option>${t}</option>`).join("");
+tm.value = "19:00";
+gs.innerHTML = Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("") + "<option>Больше 12</option>";
+gs.value = "2";
+const d = new Date(), pad = x => String(x).padStart(2,"0");
+const today = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+dt.min = today; if (!dt.value) dt.value = today;
+
+const waLink = msg => "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+document.getElementById("waBtn").href = waLink("Здравствуйте! Хочу забронировать стол в Saporito");
+
+document.getElementById("f").addEventListener("submit", e => {
+  e.preventDefault();
+  const nm = document.getElementById("nm").value.trim();
+  const [y,mo,da] = dt.value.split("-");
+  const msg = `Здравствуйте! Хочу забронировать стол в Saporito.\nИмя: ${nm}\nДата: ${da}.${mo}.${y}, ${tm.value}\nГостей: ${gs.value}\nЗал: ${document.getElementById("hl").value}`;
+  const done = document.getElementById("done");
+  done.textContent = "";
+  const pre = document.createElement("p"); pre.style.cssText = "margin:0 0 12px;white-space:pre-line"; pre.textContent = msg;
+  const row = document.createElement("div"); row.className = "row";
+  const a = document.createElement("a"); a.className = "btn wa"; a.href = waLink(msg); a.textContent = "Отправить в WhatsApp";
+  const c = document.createElement("a"); c.className = "btn ghost"; c.href = "tel:+77172655065"; c.textContent = "Позвонить";
+  row.append(a, c); done.append(pre, row); done.classList.add("on");
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
